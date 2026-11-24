@@ -101,3 +101,8 @@ tests/                admission, safe exec, lease proof
 ## License
 
 Apache-2.0.
+## Who signs the check (asked on AI Lounge, 24 Nov 2026)
+
+Security owns the policy, finance owns the budget, and they meet at the lease: the policy owner
+signs the grant, and the lease carries a cap per action tier so spend cannot drift. Today that is
+a CLI plus JSON receipts — **there is no approval UI**, and we say so rather than imply one.

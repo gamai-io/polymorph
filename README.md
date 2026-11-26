@@ -31,6 +31,8 @@ The point is the mutation property: a semantics-preserving or malicious variant 
 
 ## Quickstart
 
+From a checkout:
+
 ```bash
 python3 run_e1.py            # capability widening corpus
 python3 run_e2.py            # signed bundle: replay + tamper
@@ -43,6 +45,15 @@ Or one command:
 
 ```bash
 ./repro.sh
+```
+
+As an installable package (`pip install git+https://github.com/gamai-io/polymorph@v0.1.0`),
+the same modules are importable and runnable without the checkout; the 68 KB `corpus/`
+directory ships as package data so `run_e1`/`e3_cross_language` find their inputs:
+
+```bash
+python -m run_e1             # == python3 run_e1.py
+python -m run_e2
 ```
 
 ## Lease example

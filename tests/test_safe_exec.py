@@ -9,7 +9,13 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-SAFE = HERE / "safe_exec.py"
+# Exercise the module that is actually imported: from a checkout that is
+# `safe_exec.py` next to the tests, from an installed wheel it is the copy in
+# site-packages (the test then needs no source tree).
+sys.path.insert(0, str(HERE))
+import safe_exec  # noqa: E402
+
+SAFE = Path(safe_exec.__file__)
 
 
 def sha(path: Path) -> str:

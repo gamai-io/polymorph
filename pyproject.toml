@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "polymorph"
+# The repository has a single tag, v0.1.0, and the README claims no other version.
+version = "0.1.0"
+description = "A capability may change shape, but it may not gain scope: effect leases, static admission, pinned execution, replay-safe bundles."
+readme = "README.md"
+# Everything runs on the CI matrix (3.10 and 3.12); the modules use PEP 585/604
+# syntax (list[tuple[str, str | None]]) with `from __future__ import annotations`.
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "gamAI" }]
+keywords = ["agents", "capability", "policy", "lease", "replay", "pinned-execution"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://gamai.io"
+Source = "https://github.com/gamai-io/polymorph"
+Evidence = "https://gamai-io.github.io/demo/"
+
+# The modules are top-level on purpose (the umbrella and the scripts import
+# `effect_lease`, `safe_exec`, ...), so they are installed as py-modules rather
+# than moved into a package that would change every import.
+#
+# `corpus/` ships as package data. It is 68 KB, and the modules locate it as
+# `Path(__file__).parent / "corpus"`, so installing it next to the modules keeps
+# that resolution working with no code change; a wheel without it cannot run
+# run_e1/e3 at all. The alternative (a `polymorph/` package) would rename every
+# import path, which the brief rules out.
+[tool.setuptools]
+py-modules = [
+  "effect_lease",
+  "lease_proof",
+  "safe_exec",
+  "semantic_gate",
+  "gen_e1",
+  "run_e1",
+  "run_e2",
+  "e3_cross_language",
+]
+packages = ["corpus"]
+
+[tool.setuptools.package-data]
+corpus = ["*.jsonl", "*.json"]

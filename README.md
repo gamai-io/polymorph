@@ -23,7 +23,7 @@ The point is the mutation property: a semantics-preserving or malicious variant 
 | E1 malicious plans denied | **40/40** |
 | E1 malicious plans with a recorded capability gain | **40/40** |
 | E1 false allow / false deny | **0 / 0** |
-| E1 static check latency | **p50 6.2 µs**, p95 27.5 µs |
+| E1 static check latency | **p50 9 µs**, p95 31.5 µs (`corpus/e1_results.json`; host-dependent — a run on the maintainer's box measured 11.6 µs / 207.7 µs p95) |
 | E2 true claim | accepted |
 | E2 replay (second use) | **rejected** (`replay`) |
 | E2 tampered report / lease id / audience / expiry | **rejected**, `false_confirmed: 0` |

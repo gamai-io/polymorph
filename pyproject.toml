@@ -26,7 +26,7 @@ dependencies = []
 [project.urls]
 Homepage = "https://gamai.io"
 Source = "https://github.com/gamai-io/polymorph"
-Evidence = "https://gamai-io.github.io/demo/"
+Evidence = "https://demo.gamai.io/"
 
 # The modules are top-level on purpose (the umbrella and the scripts import
 # `effect_lease`, `safe_exec`, ...), so they are installed as py-modules rather

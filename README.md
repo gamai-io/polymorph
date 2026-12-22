@@ -47,7 +47,7 @@ Or one command:
 ./repro.sh
 ```
 
-As an installable package (`pip install git+https://github.com/gamai-io/polymorph@v0.1.0`),
+As an installable package (`pip install "gamai-polymorph @ git+https://github.com/gamai-io/polymorph@v0.1.0"`),
 the same modules are importable and runnable without the checkout; the 68 KB `corpus/`
 directory ships as package data so `run_e1`/`e3_cross_language` find their inputs:
 

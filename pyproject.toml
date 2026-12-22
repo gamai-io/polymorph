@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "polymorph"
+name = "gamai-polymorph"
 # The repository has a single tag, v0.1.0, and the README claims no other version.
 version = "0.1.0"
 description = "A capability may change shape, but it may not gain scope: effect leases, static admission, pinned execution, replay-safe bundles."
